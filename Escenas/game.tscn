@@ -1,0 +1,152 @@
+[gd_scene load_steps=12 format=3 uid="uid://dxcq2ge426pxw"]
+
+[ext_resource type="PackedScene" uid="uid://2co55iqpbwbn" path="res://Escenas/player.tscn" id="1_0bm41"]
+[ext_resource type="Script" uid="uid://bhsoa0yfe1l6a" path="res://Escenas/game.gd" id="1_5g6uq"]
+[ext_resource type="Texture2D" uid="uid://gm3dvfrkhsge" path="res://Assets/bosque.png" id="1_obr3f"]
+[ext_resource type="PackedScene" uid="uid://d1m64kt8o5kai" path="res://Escenas/spawner.tscn" id="3_3418m"]
+[ext_resource type="Texture2D" uid="uid://dmenym6gev04t" path="res://Assets/plataforma.png" id="3_dllou"]
+[ext_resource type="Script" uid="uid://b1ltxxuaciv6y" path="res://Escenas/death_screen.gd" id="5_ijxpu"]
+[ext_resource type="AudioStream" uid="uid://bkphtc7hxrc4m" path="res://Assets/Sonidos/Daydream Anatomy - 8-Bit Heroes - 03 Nin10day.mp3" id="6_dllou"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3418m"]
+size = Vector2(322, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5g6uq"]
+size = Vector2(20, 178)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o5eqp"]
+font_size = 24
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dllou"]
+size = Vector2(25, 11.5)
+
+[node name="Game" type="Node"]
+script = ExtResource("1_5g6uq")
+
+[node name="Bosque" type="Sprite2D" parent="."]
+position = Vector2(158.99998, 90.49999)
+scale = Vector2(0.24999999, 0.24861112)
+texture = ExtResource("1_obr3f")
+
+[node name="Plataforma2" type="Sprite2D" parent="Bosque"]
+position = Vector2(-347.99994, 114.63691)
+scale = Vector2(0.39291447, 0.37306604)
+texture = ExtResource("3_dllou")
+
+[node name="player" parent="." instance=ExtResource("1_0bm41")]
+position = Vector2(159, 164)
+scale = Vector2(1, 0.99999994)
+
+[node name="cajaDeColision" type="Node2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="cajaDeColision"]
+position = Vector2(159, 169)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cajaDeColision/StaticBody2D"]
+shape = SubResource("RectangleShape2D_3418m")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="cajaDeColision"]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="cajaDeColision/StaticBody2D2"]
+position = Vector2(-7, 90)
+shape = SubResource("RectangleShape2D_5g6uq")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="cajaDeColision"]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="cajaDeColision/StaticBody2D3"]
+position = Vector2(326, 89)
+shape = SubResource("RectangleShape2D_5g6uq")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="cajaDeColision"]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="cajaDeColision/StaticBody2D4"]
+position = Vector2(158, -6)
+shape = SubResource("RectangleShape2D_3418m")
+
+[node name="Spawner" parent="." instance=ExtResource("3_3418m")]
+position = Vector2(226, 28)
+
+[node name="Spawner2" parent="." instance=ExtResource("3_3418m")]
+position = Vector2(200, 31)
+
+[node name="Spawner3" parent="." instance=ExtResource("3_3418m")]
+position = Vector2(170, 28)
+
+[node name="Spawner4" parent="." instance=ExtResource("3_3418m")]
+position = Vector2(137, 26)
+
+[node name="Spawner5" parent="." instance=ExtResource("3_3418m")]
+position = Vector2(104, 26)
+
+[node name="Spawner6" parent="." instance=ExtResource("3_3418m")]
+position = Vector2(51, 27)
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_left = 153.0
+offset_top = 8.0
+offset_right = 193.0
+offset_bottom = 42.0
+text = "0"
+label_settings = SubResource("LabelSettings_o5eqp")
+
+[node name="DeathScreen" type="CanvasLayer" parent="."]
+process_mode = 3
+visible = false
+script = ExtResource("5_ijxpu")
+
+[node name="MsjLabel" type="Label" parent="DeathScreen"]
+offset_left = 104.0
+offset_top = 35.0
+offset_right = 224.0
+offset_bottom = 69.0
+text = "PERDISTE!"
+label_settings = SubResource("LabelSettings_o5eqp")
+
+[node name="ReinicioButton" type="Button" parent="DeathScreen"]
+offset_left = 73.0
+offset_top = 78.0
+offset_right = 159.0
+offset_bottom = 109.0
+size_flags_vertical = 4
+text = "REINICIAR"
+
+[node name="SalirButton" type="Button" parent="DeathScreen"]
+offset_left = 164.0
+offset_top = 77.0
+offset_right = 250.0
+offset_bottom = 108.0
+size_flags_vertical = 4
+text = "SALIR
+"
+
+[node name="JuegoSonido" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_dllou")
+volume_db = -10.0
+autoplay = true
+
+[node name="Plataforma" type="Sprite2D" parent="."]
+position = Vector2(231.00002, 117)
+scale = Vector2(0.093449205, 0.095045045)
+texture = ExtResource("3_dllou")
+
+[node name="Plataforma2" type="Sprite2D" parent="."]
+position = Vector2(154.00002, 84)
+scale = Vector2(0.09478606, 0.10105104)
+texture = ExtResource("3_dllou")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(153.5, 83)
+shape = SubResource("RectangleShape2D_dllou")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(231, 117)
+shape = SubResource("RectangleShape2D_dllou")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(71, 119.75)
+shape = SubResource("RectangleShape2D_dllou")
+
+[connection signal="pressed" from="DeathScreen/ReinicioButton" to="DeathScreen" method="_on_reinicio_button_pressed"]
+[connection signal="pressed" from="DeathScreen/SalirButton" to="DeathScreen" method="_on_salir_button_pressed"]
